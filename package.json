@@ -98,10 +98,10 @@
   },
   "devDependencies": {
     "@types/node": "^24.19.4",
-    "@types/react": "^18.3.32",
+    "@types/react": "^19.3.3",
     "esbuild": "^0.28.2",
     "prettier": "^3.10.1",
-    "react": "^18.3.1",
+    "react": "^19.3.1",
     "typescript": "^5.9.3",
     "zod": "^4.6.7"
   }
