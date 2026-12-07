@@ -1,0 +1,24 @@
+# Mount execution environment registry, switch-style tool environment routing,
+# bash tool availability on Windows hosts for Linux VM sessions, and dsh-to-hyperv.
+- insert:
+    - id: environment
+      name: '@deepseek-ai/dsh-environment'
+      config:
+        maxFrameBytes: 1048576
+        maxMessageBytes: 67108864
+        cancelGraceMs: 10000
+        killGraceMs: 2000
+    - id: tool-environment
+      name: '@deepseek-ai/dsh-tool-environment'
+      config:
+        style: switch
+        allowHostSwitch: false
+    - id: hyperv-tool-bash
+      name: '@deepseek-ai/dsh-tool-bash'
+      disabled: false
+    - id: dsh-to-hyperv
+      name: 'dsh-to-hyperv'
+      config:
+        masterEnabled: false
+        multiVmMode: false
+        subnetCidr: '100.64.240.0/24'

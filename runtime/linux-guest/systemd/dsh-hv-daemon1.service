@@ -1,0 +1,15 @@
+[Unit]
+Description=DSH Hyper-V Execution Environment Daemon (vsock:5001)
+After=systemd-modules-load.service local-fs.target
+
+[Service]
+Type=simple
+WorkingDirectory=/workspace
+Environment=HOME=/root
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+ExecStart=/usr/bin/socat VSOCK-LISTEN:5001,reuseaddr,fork EXEC:"/usr/local/bin/node /opt/dsh-hv/daemon-1.js serve --stdio --ripgrep /opt/dsh-hv/rg"
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

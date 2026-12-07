@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Sandbox Manager",
+    "description": "Isolated Windows Hyper-V Linux sandbox and Two-Layer Intelligent Capability Gateway for DeepSeek Harness (dsh >= 0.2.3-alpha.4): standalone Skill/MCP snapshots, per-session capability routing & injection ledger, in-VM plugin installer, and controlled vsock egress blocking. GitHub & VM templates: https://github.com/chengyuchen1037/dsh-to-hyperV",
+    "detail": "docs/DETAIL.md"
+  }
+}

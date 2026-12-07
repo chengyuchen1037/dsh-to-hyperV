@@ -1,0 +1,15 @@
+[Unit]
+Description=DSH Hyper-V Guest Cordis Plugin Host (vsock:5004)
+After=dsh-hv-guest-agent.service
+
+[Service]
+Type=simple
+Environment=DSH_HV_PLUGINS_DIR=/var/lib/dsh-hv/plugins
+Environment=DSH_HV_WORKSPACE=/workspace
+Environment=DSH_HV_CORDIS_PORT=15004
+ExecStart=/bin/sh -c "/usr/local/bin/node /opt/dsh-hv/hv-cordis-host.mjs & exec /usr/bin/socat VSOCK-LISTEN:5004,reuseaddr,fork TCP:127.0.0.1:15004"
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

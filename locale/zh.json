@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "沙箱管理",
+    "description": "面向 DeepSeek Harness (dsh >= 0.2.3-alpha.4) 的 Windows Hyper-V Linux 隔离沙箱与双层智能能力网关：独立 Skill/MCP 副本隔离、按会话 ID 动态路由与注入审计、沙箱内插件直装及受控 vsock 出网屏蔽。GitHub 项目主页与 VM 模板下载：https://github.com/chengyuchen1037/dsh-to-hyperV",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 520" width="1120" height="520" role="img" aria-label="dsh-to-hyperv 四层架构与 AF_HYPERV (vsock) 五通道通信">
+  <rect width="1120" height="520" rx="18" fill="#FAF9F6" stroke="#E8E4DC" stroke-width="2"/>
+  <text x="40" y="44" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="20" font-weight="700" fill="#1F1E1D">dsh-to-hyperv 四层架构与 AF_HYPERV (vsock) 五通道通信</text>
+
+  <!-- Layer 1 -->
+  <rect x="40" y="66" width="1040" height="70" rx="12" fill="#FFFFFF" stroke="#E8E4DC" stroke-width="1.6"/>
+  <text x="64" y="96" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="15" font-weight="700" fill="#D97757">1. DSH Web 客户端 (src/client)</text>
+  <text x="64" y="120" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="13" fill="#6B6660">原生 --dsw-* 三色分层窗口 (全局总控 / 智能能力网关 / 观测审计) · 按会话 ID 暴露与注入流水 · 拦截原指令详情</text>
+
+  <line x1="560" y1="136" x2="560" y2="162" stroke="#D97757" stroke-width="2.2" stroke-dasharray="4 3"/>
+
+  <!-- Layer 2 -->
+  <rect x="40" y="162" width="1040" height="74" rx="12" fill="#FFFFFF" stroke="#D97757" stroke-width="1.6"/>
+  <text x="64" y="192" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="15" font-weight="700" fill="#1F1E1D">2. DSH Host 插件与智能能力网关层 (Node 24 · DSH &gt;= 0.2.3)</text>
+  <text x="64" y="216" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="13" fill="#6B6660">非归档对话逐一排查 FSM · 物理独立 Skill/MCP 快照 · sandbox_router 动态路由 · 工作区自动挂载与零泄露</text>
+
+  <line x1="300" y1="236" x2="300" y2="264" stroke="#6B6660" stroke-width="2"/>
+  <line x1="820" y1="236" x2="820" y2="264" stroke="#2E7D5B" stroke-width="2"/>
+
+  <!-- Layer 3 -->
+  <rect x="40" y="264" width="504" height="72" rx="12" fill="#F3F1EC" stroke="#E8E4DC" stroke-width="1.5"/>
+  <text x="64" y="294" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="14.5" font-weight="700" fill="#1F1E1D">DshToHypervHelper.exe (特权服务)</text>
+  <text x="64" y="317" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="12.5" fill="#6B6660">SID-ACL 管道 · 启停暂停 · vsock:5005 受控直连出站与网段阻断</text>
+
+  <rect x="576" y="264" width="504" height="72" rx="12" fill="#F3F1EC" stroke="#2E7D5B" stroke-width="1.5"/>
+  <text x="600" y="294" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="14.5" font-weight="700" fill="#2E7D5B">hv-fsd.exe (9P2000.L 文件网关)</text>
+  <text x="600" y="317" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="12.5" fill="#6B6660">os.OpenRoot 防逃逸 · 只读 / 读写 / 拷贝复写映射</text>
+
+  <!-- Layer 4: Guest VM + 5 vsock ports -->
+  <rect x="40" y="366" width="1040" height="122" rx="14" fill="#FFFFFF" stroke="#2E7D5B" stroke-width="2"/>
+  <text x="64" y="396" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="15" font-weight="700" fill="#2E7D5B">4. Hyper-V Gen2 Linux 隔离虚拟机 (Ubuntu 24.04 LTS)</text>
+  <g transform="translate(58, 410)">
+    <rect width="191" height="62" rx="9" fill="#FAF9F6" stroke="#E8E4DC" stroke-width="1.3"/>
+    <text x="10" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11.2" font-weight="700" fill="#D97757">vsock:5001 · daemon-1.js</text>
+    <text x="10" y="44" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="11.2" fill="#6B6660">内置文件 / bash / grep</text>
+  </g>
+  <g transform="translate(259, 410)">
+    <rect width="191" height="62" rx="9" fill="#FAF9F6" stroke="#E8E4DC" stroke-width="1.3"/>
+    <text x="10" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11.2" font-weight="700" fill="#D97757">vsock:5002 · 9p2000.L VFS</text>
+    <text x="10" y="44" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="11.2" fill="#6B6660">/workspace 工作区与目录映射</text>
+  </g>
+  <g transform="translate(460, 410)">
+    <rect width="191" height="62" rx="9" fill="#FAF9F6" stroke="#E8E4DC" stroke-width="1.3"/>
+    <text x="10" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11.2" font-weight="700" fill="#D97757">vsock:5003 · hv-guest-agent</text>
+    <text x="10" y="44" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="11.2" fill="#6B6660">热挂载对账 · 扩展扫描 · 指标</text>
+  </g>
+  <g transform="translate(661, 410)">
+    <rect width="191" height="62" rx="9" fill="#FAF9F6" stroke="#E8E4DC" stroke-width="1.3"/>
+    <text x="10" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11.2" font-weight="700" fill="#D97757">vsock:5004 · hv-cordis-host</text>
+    <text x="10" y="44" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="11.2" fill="#6B6660">VM 内插件与 stdio MCP</text>
+  </g>
+  <g transform="translate(862, 410)">
+    <rect width="191" height="62" rx="9" fill="#FAF9F6" stroke="#E8E4DC" stroke-width="1.3"/>
+    <text x="10" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11.2" font-weight="700" fill="#D97757">vsock:5005 · egress-proxy</text>
+    <text x="10" y="44" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="11.2" fill="#6B6660">受控直连出站 · DNS · 拦截审计</text>
+  </g>
+</svg>

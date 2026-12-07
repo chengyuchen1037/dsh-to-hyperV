@@ -1,0 +1,13 @@
+[Unit]
+Description=DSH Hyper-V Guest Agent (vsock:5003 + 9p bridge)
+After=systemd-modules-load.service local-fs.target
+
+[Service]
+Type=simple
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+ExecStart=/opt/dsh-hv/hv-guest-agent --vsock-port 5003 --ninep-bridge 127.0.0.1:15002 --host-ninep-port 5002
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

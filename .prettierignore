@@ -1,0 +1,7 @@
+dist/
+node_modules/
+runtime/
+docs/
+.dev-notes/
+.hyperv-data/
+.local-dsh/

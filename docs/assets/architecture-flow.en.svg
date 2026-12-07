@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 520" width="1120" height="520" role="img" aria-label="dsh-to-hyperv Four-Layer Architecture &amp; 5 AF_HYPERV (vsock) Channels">
+  <rect width="1120" height="520" rx="18" fill="#FAF9F6" stroke="#E8E4DC" stroke-width="2"/>
+  <text x="40" y="44" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="20" font-weight="700" fill="#1F1E1D">dsh-to-hyperv Four-Layer Architecture &amp; 5 AF_HYPERV (vsock) Channels</text>
+
+  <!-- Layer 1 -->
+  <rect x="40" y="66" width="1040" height="70" rx="12" fill="#FFFFFF" stroke="#E8E4DC" stroke-width="1.6"/>
+  <text x="64" y="96" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="15" font-weight="700" fill="#D97757">1. DSH Web Client (src/client)</text>
+  <text x="64" y="120" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="13" fill="#6B6660">Native --dsw-* 3-Color Windows (Global Control / Capability Gateway / Telemetry &amp; Audit) · Per-Session Ledger</text>
+
+  <line x1="560" y1="136" x2="560" y2="162" stroke="#D97757" stroke-width="2.2" stroke-dasharray="4 3"/>
+
+  <!-- Layer 2 -->
+  <rect x="40" y="162" width="1040" height="74" rx="12" fill="#FFFFFF" stroke="#D97757" stroke-width="1.6"/>
+  <text x="64" y="192" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="15" font-weight="700" fill="#1F1E1D">2. DSH Host Plugin &amp; Capability Gateway Layer (Node 24 · DSH &gt;= 0.2.3)</text>
+  <text x="64" y="216" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="13" fill="#6B6660">Non-Archived Session Pre-Flight FSM · Standalone Skill/MCP Snapshot · sandbox_router · Zero Host Leak</text>
+
+  <line x1="300" y1="236" x2="300" y2="264" stroke="#6B6660" stroke-width="2"/>
+  <line x1="820" y1="236" x2="820" y2="264" stroke="#2E7D5B" stroke-width="2"/>
+
+  <!-- Layer 3 -->
+  <rect x="40" y="264" width="504" height="72" rx="12" fill="#F3F1EC" stroke="#E8E4DC" stroke-width="1.5"/>
+  <text x="64" y="294" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="14.5" font-weight="700" fill="#1F1E1D">DshToHypervHelper.exe (Privileged Service)</text>
+  <text x="64" y="317" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="12.5" fill="#6B6660">SID-ACL Pipe · Power · vsock:5005 Controlled Egress &amp; CIDR Block</text>
+
+  <rect x="576" y="264" width="504" height="72" rx="12" fill="#F3F1EC" stroke="#2E7D5B" stroke-width="1.5"/>
+  <text x="600" y="294" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="14.5" font-weight="700" fill="#2E7D5B">hv-fsd.exe (9P2000.L File Gateway)</text>
+  <text x="600" y="317" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="12.5" fill="#6B6660">os.OpenRoot Confinement · Read-Only / Read-Write / Copy-on-Write</text>
+
+  <!-- Layer 4: Guest VM + 5 vsock ports -->
+  <rect x="40" y="366" width="1040" height="122" rx="14" fill="#FFFFFF" stroke="#2E7D5B" stroke-width="2"/>
+  <text x="64" y="396" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="15" font-weight="700" fill="#2E7D5B">4. Hyper-V Gen2 Linux Isolated VM (Ubuntu 24.04 LTS)</text>
+  <g transform="translate(58, 410)">
+    <rect width="191" height="62" rx="9" fill="#FAF9F6" stroke="#E8E4DC" stroke-width="1.3"/>
+    <text x="10" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11.2" font-weight="700" fill="#D97757">vsock:5001 · daemon-1.js</text>
+    <text x="10" y="44" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="11.2" fill="#6B6660">Built-in fs / bash / grep</text>
+  </g>
+  <g transform="translate(259, 410)">
+    <rect width="191" height="62" rx="9" fill="#FAF9F6" stroke="#E8E4DC" stroke-width="1.3"/>
+    <text x="10" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11.2" font-weight="700" fill="#D97757">vsock:5002 · 9p2000.L VFS</text>
+    <text x="10" y="44" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="11.2" fill="#6B6660">/workspace mounts &amp; sync</text>
+  </g>
+  <g transform="translate(460, 410)">
+    <rect width="191" height="62" rx="9" fill="#FAF9F6" stroke="#E8E4DC" stroke-width="1.3"/>
+    <text x="10" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11.2" font-weight="700" fill="#D97757">vsock:5003 · hv-guest-agent</text>
+    <text x="10" y="44" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="11.2" fill="#6B6660">Mount reconcile · Scan · Metrics</text>
+  </g>
+  <g transform="translate(661, 410)">
+    <rect width="191" height="62" rx="9" fill="#FAF9F6" stroke="#E8E4DC" stroke-width="1.3"/>
+    <text x="10" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11.2" font-weight="700" fill="#D97757">vsock:5004 · hv-cordis-host</text>
+    <text x="10" y="44" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="11.2" fill="#6B6660">Guest plugins &amp; stdio MCP</text>
+  </g>
+  <g transform="translate(862, 410)">
+    <rect width="191" height="62" rx="9" fill="#FAF9F6" stroke="#E8E4DC" stroke-width="1.3"/>
+    <text x="10" y="22" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="11.2" font-weight="700" fill="#D97757">vsock:5005 · egress-proxy</text>
+    <text x="10" y="44" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif" font-size="11.2" fill="#6B6660">Controlled egress &amp; CIDR audit</text>
+  </g>
+</svg>

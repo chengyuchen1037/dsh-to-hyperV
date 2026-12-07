@@ -1,0 +1,108 @@
+{
+  "name": "dsh-to-hyperv",
+  "version": "0.1.0",
+  "description": "Isolated Hyper-V Linux sandbox execution environment and Two-Layer Capability Gateway for DeepSeek Harness (dsh): standalone Skill/MCP snapshots, per-session capability routing, workspace 9P auto-mounts, and vsock CIDR egress audit. GitHub & VM templates: https://github.com/chengyuchen1037/dsh-to-hyperV",
+  "author": "chengyuchen1037",
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "hyper-v",
+    "sandbox",
+    "isolation",
+    "linux-vm",
+    "vsock",
+    "9p",
+    "security",
+    "windows"
+  ],
+  "homepage": "https://github.com/chengyuchen1037/dsh-to-hyperV#readme",
+  "bugs": {
+    "url": "https://github.com/chengyuchen1037/dsh-to-hyperV/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chengyuchen1037/dsh-to-hyperV.git"
+  },
+  "type": "module",
+  "license": "MIT",
+  "icon": "./icon.svg",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": "./dist/index.js",
+    "./client": "./dist/client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "dist/index.js",
+    "dist/client.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "locale/*.json",
+    "docs",
+    "screenshots.json",
+    "runtime/win32-helper",
+    "runtime/linux-guest",
+    "README.md",
+    "README.en.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=24.9.0",
+    "dsh": ">=0.2.3-alpha.4 <0.3.0"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "platforms": [
+        "win32"
+      ],
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-chat",
+        "@deepseek-ai/dsh-client-ui-permission-presets"
+      ]
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/build.mjs",
+    "prepare": "node scripts/build.mjs",
+    "assets": "node scripts/render-docs-assets.mjs",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "format": "prettier --write \"src/**/*.{ts,tsx}\" \"scripts/**/*.mjs\" \"test/**/*.ts\" \"locale/*.json\" \"package.json\"",
+    "format:check": "prettier --check \"src/**/*.{ts,tsx}\" \"scripts/**/*.mjs\" \"test/**/*.ts\" \"locale/*.json\" \"package.json\"",
+    "privacy": "node scripts/privacy-scan.mjs --all",
+    "check": "npm run typecheck && npm test && npm run build && npm run format:check && npm run privacy",
+    "prepublishOnly": "npm run check"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": ">=4.2.0-alpha.3 <4.2.1 || >=4.2.1-0 <5.0.0-0",
+    "zod": "^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/cordis": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "@types/react": "^18.3.32",
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.1",
+    "react": "^18.3.1",
+    "typescript": "^5.9.3",
+    "zod": "^4.6.7"
+  }
+}
